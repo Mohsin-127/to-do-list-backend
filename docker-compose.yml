@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: to-do-list-backend:latest
+    container_name: to-do-list-backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    # Database settings currently come from application.properties inside the
+    # image. To override them without rebuilding, uncomment and fill these in
+    # (or put them in a .env file next to this compose file):
+    #
+    # environment:
+    #   SPRING_DATASOURCE_URL: "jdbc:postgresql://aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require"
+    #   SPRING_DATASOURCE_USERNAME: "postgres.<project-ref>"
+    #   SPRING_DATASOURCE_PASSWORD: "<password>"
+    #   JAVA_OPTS: "-XX:MaxRAMPercentage=75"

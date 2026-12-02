@@ -1,0 +1,27 @@
+# Build output
+target/
+build/
+
+# Version control and IDE metadata
+.git/
+.gitignore
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+
+# Maven wrapper (the Docker build uses the Maven image)
+mvnw
+mvnw.cmd
+.mvn/
+
+# Docs and local artefacts
+*.md
+HELP.md
+*.log
+
+# Docker files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
