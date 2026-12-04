@@ -1,5 +1,7 @@
 # To-Do List — Backend
 
+[![CI/CD](https://github.com/Mohsin-127/to-do-list-backend/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Mohsin-127/to-do-list-backend/actions/workflows/ci-cd.yml)
+
 Spring Boot REST API for a personal to-do list, backed by PostgreSQL (Supabase) and versioned with Flyway migrations.
 
 ## Tech stack
@@ -84,6 +86,32 @@ docker compose up --build
 ```
 
 The image is a multi-stage build (Maven → JRE 21) and runs as a non-root user.
+
+## CI/CD
+
+`.github/workflows/ci-cd.yml` runs on pushes and pull requests to `main`:
+
+1. **Build and test** — compiles and runs the test suite on JDK 21. Tests use an in-memory H2 database (`application-test.properties`), so CI never touches Supabase.
+2. **Build and push Docker image** — on `main` only, publishes `latest` and `sha-<short>` tags to Docker Hub.
+3. **Deploy to Railway** — on `main` only, runs `railway up` after the image is published.
+
+If the Docker Hub or Railway secrets are missing, the corresponding job is skipped with a warning instead of failing the build.
+
+Required repository secrets:
+
+| Secret | Description |
+| --- | --- |
+| `DOCKERHUB_USERNAME` | Docker Hub account (also used as the image namespace) |
+| `DOCKERHUB_TOKEN` | Docker Hub access token with Read & Write scope |
+| `RAILWAY_TOKEN` | Railway project token (Project → Settings → Tokens) |
+
+Optional repository variable:
+
+| Variable | Description |
+| --- | --- |
+| `RAILWAY_SERVICE` | Railway service name, if the project has more than one service |
+
+The app binds to `server.port=${PORT:8080}`, so Railway's injected `PORT` is respected and local runs still use 8080.
 
 ## Project layout
 
